@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amenazas Informáticas | Ciberseguridad y ERP en la Educación Superior</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: rgba(30, 41, 59, 0.72);
+      --border: rgba(148, 163, 184, 0.18);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #10b981;
+      --accent-violet: #8b5cf6;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --transition: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.12), transparent 35%),
+        radial-gradient(circle at 88% 20%, rgba(139, 92, 246, 0.12), transparent 35%),
+        var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+      display: grid;
+      place-items: center;
+      color: #0b1120;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-cyan);
+    }
+
+    .menu-toggle {
+      display: none;
+      padding: 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.08rem;
+      margin-bottom: 2rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), #06b6d4);
+      color: #0b1120;
+      box-shadow: 0 8px 20px rgba(34, 211, 238, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(34, 211, 238, 0.35);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.5);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .hero-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot.red { background: var(--accent-rose); }
+    .dot.yellow { background: var(--accent-amber); }
+    .dot.green { background: var(--accent-emerald); }
+
+    .terminal-title {
+      margin-left: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2.2rem;
+      max-width: 720px;
+    }
+
+    .section-tag {
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      margin-bottom: 0.7rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.55);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* Threat Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .pill-high { background: rgba(244, 63, 94, 0.16); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .pill-med { background: rgba(245, 158, 11, 0.16); color: var(--accent-amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .pill-cat { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.35); }
+
+    .card h3 {
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    .card-btn {
+      align-self: flex-start;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .card-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* ERP Interactive Section */
+    .erp-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .erp-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .erp-tab {
+      text-align: left;
+      padding: 1.1rem 1.2rem;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .erp-tab strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .erp-tab span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .erp-tab.active,
+    .erp-tab:hover {
+      border-color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .erp-detail {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .erp-detail h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.6rem;
+      color: var(--accent-emerald);
+    }
+
+    .erp-detail > p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .erp-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .erp-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .erp-box h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .erp-box.risk h4 { color: var(--accent-rose); }
+    .erp-box.defense h4 { color: var(--accent-emerald); }
+
+    .erp-box ul {
+      padding-left: 1.1rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    /* Interactive Quiz */
+    .quiz-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.6rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      transition: width 0.35s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.3rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.8rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .quiz-option {
+      text-align: left;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      font-size: 0.96rem;
+      transition: all var(--transition);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.18);
+      color: #d1fae5;
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--accent-rose);
+      background: rgba(244, 63, 94, 0.18);
+      color: #ffe4e6;
+    }
+
+    .quiz-feedback {
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.08);
+      border-left: 4px solid var(--accent-cyan);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      margin-bottom: 1.2rem;
+      display: none;
+    }
+
+    /* Checklist & Glossary Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+    }
+
+    .panel h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .panel > p {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.75rem;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      margin-bottom: 0.7rem;
+      cursor: pointer;
+      transition: border-color var(--transition);
+    }
+
+    .checklist-item:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .checklist-item input {
+      margin-top: 0.25rem;
+      accent-color: var(--accent-emerald);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .checklist-status {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+    }
+
+    /* Accordion Glossary */
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      background: rgba(15, 23, 42, 0.6);
+      overflow: hidden;
+    }
+
+    .accordion-btn {
+      width: 100%;
+      padding: 1rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-align: left;
+    }
+
+    .accordion-btn span {
+      color: var(--accent-cyan);
+      font-size: 1.2rem;
+      transition: transform var(--transition);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 1.1rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .accordion-item.open .accordion-content {
+      max-height: 220px;
+      padding-bottom: 1rem;
+    }
+
+    .accordion-item.open .accordion-btn span {
+      transform: rotate(45deg);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(620px, 100%);
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .modal h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-cyan);
+      padding-right: 2.5rem;
+    }
+
+    .modal-block {
+      margin-top: 1.1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--border);
+    }
+
+    .modal-block h4 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.4rem;
+      color: var(--accent-emerald);
+    }
+
+    .modal-block p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero,
+      .erp-layout,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #0b1120;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1.2rem 5%;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="brand" aria-label="Inicio Amenazas Informáticas">
+        <div class="brand-icon">AI</div>
+        <span>Amenazas Informáticas</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#amenazas">Amenazas</a></li>
+        <li><a href="#erp">ERP Universitario</a></li>
+        <li><a href="#simulador">Autoevaluación</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="container hero">
+      <div>
+        <span class="badge">Portal Educativo • Educación Superior</span>
+        <h1>Ciberseguridad y <span>Sistemas ERP</span> en el Entorno Universitario</h1>
+        <p>
+          Aprende a identificar las principales amenazas informáticas que afectan a las instituciones de educación superior y comprende cómo proteger la Planificación de Recursos Empresariales (ERP) que sostiene la vida académica y administrativa.
+        </p>
+        <div class="hero-actions">
+          <a href="#amenazas" class="btn btn-primary">Explorar Amenazas</a>
+          <a href="#simulador" class="btn btn-outline">Iniciar Autoevaluación</a>
+        </div>
+      </div>
+
+      <div class="hero-panel" aria-label="Resumen de contenidos del portal">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">monitor_seguridad_campus.sh</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-value">6</div>
+            <div class="stat-label">Vectores de amenaza clave</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Módulos críticos de ERP</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">5</div>
+            <div class="stat-label">Retos prácticos interactivos</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Enfoque formativo y preventivo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Amenazas -->
+    <section id="amenazas" class="container">
+      <div class="section-header">
+        <span class="section-tag">Catálogo Interactivo</span>
+        <h2>Principales Amenazas Informáticas</h2>
+        <p>Filtra por categoría y selecciona cualquier tarjeta para analizar su mecanismo de ataque, su impacto en universidades y las medidas de mitigación.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filtrar amenazas por categoría">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="social">Ingeniería Social</button>
+        <button class="filter-btn" data-filter="malware">Malware</button>
+        <button class="filter-btn" data-filter="red">Red y Aplicaciones</button>
+      </div>
+
+      <div class="cards-grid" id="threatsGrid"></div>
+    </section>
+
+    <!-- Sección ERP -->
+    <section id="erp" class="container">
+      <div class="section-header">
+        <span class="section-tag">Gestión Institucional</span>
+        <h2>ERP en la Educación Superior</h2>
+        <p>Un sistema ERP (Enterprise Resource Planning) centraliza inscripciones, finanzas, recursos humanos y datos estudiantiles. Explora cada módulo para conocer sus riesgos y defensas.</p>
+      </div>
+
+      <div class="erp-layout">
+        <div class="erp-tabs" id="erpTabs" role="tablist" aria-label="Módulos ERP"></div>
+        <div class="erp-detail" id="erpDetail" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- Sección Autoevaluación -->
+    <section id="simulador" class="container">
+      <div class="section-header">
+        <span class="section-tag">Aprendizaje Activo</span>
+        <h2>Autoevaluación de Ciberseguridad y ERP</h2>
+        <p>Pon a prueba tus conocimientos respondiendo escenarios reales que enfrentan estudiantes, docentes y administradores de TI.</p>
+      </div>
+
+      <div class="quiz-box" id="quizBox">
+        <div class="quiz-top">
+          <span id="quizCounter">Pregunta 1 de 5</span>
+          <span id="quizScoreLabel">Puntuación: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgress"></div>
+        </div>
+        <div id="quizBody">
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <button class="btn btn-primary" id="quizNextBtn" style="display: none;">Siguiente Pregunta →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Recursos -->
+    <section id="recursos" class="container">
+      <div class="section-header">
+        <span class="section-tag">Herramientas Prácticas</span>
+        <h2>Checklist de Seguridad y Glosario Técnico</h2>
+        <p>Refuerza tus hábitos digitales diarios y consulta los conceptos esenciales de seguridad aplicados a plataformas universitarias.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <h3>Checklist de Protección Personal</h3>
+          <p>Marca las prácticas que ya aplicas en tu cuenta institucional y dispositivos:</p>
+          <div id="checklistContainer"></div>
+          <div class="progress-track" style="margin-top: 1rem; margin-bottom: 0.5rem;">
+            <div class="progress-fill" id="checkProgress"></div>
+          </div>
+          <div class="checklist-status" id="checkStatus">Nivel de protección: 0%</div>
+        </div>
+
+        <div class="panel">
+          <h3>Glosario Esencial</h3>
+          <p>Haz clic en cada término para desplegar su definición aplicada a TI:</p>
+          <div id="glossaryContainer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Amenazas Informáticas</strong> — Recurso educativo interactivo sobre Ciberseguridad y Sistemas ERP en la Educación Superior.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Detalle de Amenaza -->
+  <div class="modal-backdrop" id="threatModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar ventana">×</button>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-block">
+        <h4>¿Cómo funciona?</h4>
+        <p id="modalHow"></p>
+      </div>
+      <div class="modal-block">
+        <h4>Impacto en la Educación Superior</h4>
+        <p id="modalImpact"></p>
+      </div>
+      <div class="modal-block">
+        <h4>Medidas de Prevención</h4>
+        <p id="modalPrevention"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Navegación móvil
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    // Datos de Amenazas
+    const threats = [
+      {
+        title: "Phishing Académico",
+        category: "social",
+        categoryLabel: "Ingeniería Social",
+        severity: "Alto",
+        summary: "Correos o sitios falsos que imitan portales escolares para robar credenciales de estudiantes y docentes.",
+        how: "Los atacantes envían avisos urgentes sobre becas, bajas de materias o renovación de correo institucional con enlaces a páginas clonadas.",
+        impact: "Compromiso de cuentas de correo, alteración de calificaciones y acceso lateral al ERP universitario.",
+        prevention: "Verificar siempre el dominio oficial, activar autenticación multifactor (MFA) y nunca ingresar contraseñas desde enlaces recibidos por correo."
+      },
+      {
+        title: "Ransomware Institucional",
+        category: "malware",
+        categoryLabel: "Malware",
+        severity: "Alto",
+        summary: "Software malicioso que cifra servidores y bases de datos, exigiendo un rescate para liberar la información.",
+        how: "Suele ingresar mediante archivos adjuntos infectados, software pirata en laboratorios o credenciales comprometidas de escritorio remoto.",
+        impact: "Suspensión de clases en línea, bloqueo del ERP académico y pérdida de investigaciones o expedientes estudiantiles.",
+        prevention: "Mantener copias de seguridad offline (regla 3-2-1), segmentar la red del campus y actualizar sistemas operativos de forma continua."
+      },
+      {
+        title: "Ataques DDoS en Inscripciones",
+        category: "red",
+        categoryLabel: "Red y Aplicaciones",
+        severity: "Medio",
+        summary: "Saturación masiva de tráfico dirigida a portales universitarios para dejarlos fuera de servicio.",
+        how: "Redes de dispositivos comprometidos (botnets) envían miles de peticiones simultáneas al servidor web o portal de reinscripción.",
+        impact: "Caída de plataformas educativas (LMS) y retrasos críticos en procesos administrativos y exámenes en línea.",
+        prevention: "Implementar mitigación DDoS perimetral, balanceadores de carga, limitación de tasa (rate limiting) y monitoreo continuo."
+      },
+      {
+        title: "Inyección SQL (SQLi)",
+        category: "red",
+        categoryLabel: "Red y Aplicaciones",
+        severity: "Alto",
+        summary: "Manipulación de formularios web vulnerables para ejecutar comandos no autorizados en la base de datos.",
+        how: "Un atacante introduce código SQL malicioso en campos de inicio de sesión o búsqueda que no validan correctamente las entradas.",
+        impact: "Filtración masiva de datos personales (CURP, direcciones, datos bancarios) o modificación de historiales académicos.",
+        prevention: "Usar consultas parametrizadas (prepared statements), validación estricta de entradas y auditorías periódicas de código."
+      },
+      {
+        title: "Amenazas Internas (Insider Threats)",
+        category: "social",
+        categoryLabel: "Ingeniería Social",
+        severity: "Medio",
+        summary: "Riesgos originados por usuarios con acceso legítimo que actúan por negligencia o con intención maliciosa.",
+        how: "Uso de contraseñas compartidas, descuido al dejar sesiones abiertas del ERP o extracción indebida de reportes confidenciales.",
+        impact: "Fugas silenciosas de información institucional y cambios no autorizados difíciles de detectar sin registros de auditoría.",
+        prevention: "Aplicar el principio de mínimo privilegio (RBAC), revisar permisos al cambiar de puesto y habilitar bitácoras (logs) inmutables."
+      },
+      {
+        title: "Spyware y Keyloggers",
+        category: "malware",
+        categoryLabel: "Malware",
+        severity: "Medio",
+        summary: "Programas ocultos que registran pulsaciones de teclado y actividad en equipos compartidos o personales.",
+        how: "Se instalan silenciosamente mediante memorias USB infectadas o descargas no verificadas en salas de cómputo.",
+        impact: "Captura de contraseñas de portales universitarios, banca en línea y sesiones activas de administración.",
+        prevention: "Usar antimalware actualizado, evitar iniciar sesión en equipos públicos sin cerrar sesión y restringir ejecución desde USB."
+      }
+    ];
+
+    const threatsGrid = document.getElementById("threatsGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    function renderThreats(filter = "all") {
+      const filtered = filter === "all" ? threats : threats.filter(t => t.category === filter);
+      threatsGrid.innerHTML = filtered.map((t, index) => `
+        <article class="card">
+          <div class="card-top">
+            <span class="pill pill-cat">${t.categoryLabel}</span>
+            <span class="pill ${t.severity === 'Alto' ? 'pill-high' : 'pill-med'}">Riesgo ${t.severity}</span>
+          </div>
+          <h3>${t.title}</h3>
+          <p>${t.summary}</p>
+          <button class="card-btn" onclick="openModal('${t.title}')">Analizar detalle →</button>
+        </article>
+      `).join("");
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderThreats(btn.dataset.filter);
+      });
+    });
+
+    // Modal
+    const modal = document.getElementById("threatModal");
+    const modalClose = document.getElementById("modalClose");
+
+    window.openModal = function(title) {
+      const item = threats.find(t => t.title === title);
+      if (!item) return;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalHow").textContent = item.how;
+      document.getElementById("modalImpact").textContent = item.impact;
+      document.getElementById("modalPrevention").textContent = item.prevention;
+      modal.classList.add("open");
+    };
+
+    modalClose.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") modal.classList.remove("open");
+    });
+
+    renderThreats();
+
+    // Sección ERP Interactiva
+    const erpModules = [
+      {
+        name: "Gestión Académica y Escolar",
+        short: "Inscripciones, horarios, kárdex y titulación.",
+        desc: "Administra el ciclo de vida completo del estudiante, integrando actas de calificaciones, planes de estudio y comunicación con plataformas LMS.",
+        risks: [
+          "Alteración no autorizada de calificaciones o créditos.",
+          "Caída del sistema por alta concurrencia en inscripciones.",
+          "Exposición de datos personales de alumnos y tutores."
+        ],
+        defenses: [
+          "Control de acceso basado en roles (RBAC) por facultad y perfil.",
+          "Firma digital y trazabilidad completa en cambios de actas.",
+          "Cifrado TLS en tránsito y cifrado en reposo de bases de datos."
+        ]
+      },
+      {
+        name: "Finanzas, Tesorería y Becas",
+        short: "Colegiaturas, facturación, nómina y presupuestos.",
+        desc: "Centraliza la contabilidad institucional, pagos de servicios escolares, asignación de becas y control presupuestal de departamentos.",
+        risks: [
+          "Fraude interno o desvío mediante cuentas bancarias modificadas.",
+          "Intercepción de pasarelas de pago o phishing financiero.",
+          "Pérdida de integridad en reportes fiscales y auditorías."
+        ],
+        defenses: [
+          "Segregación de funciones (quien solicita no aprueba el pago).",
+          "Autenticación multifactor (MFA) obligatoria para perfiles financieros.",
+          "Integración segura con pasarelas certificadas bajo estándar PCI-DSS."
+        ]
+      },
+      {
+        name: "Recursos Humanos y Docencia",
+        short: "Contratos, evaluaciones, asistencias y expedientes.",
+        desc: "Gestiona la plantilla de profesores, investigadores y personal administrativo, vinculando cargas horarias con la nómina.",
+        risks: [
+          "Filtración de expedientes laborales, identificaciones y datos médicos.",
+          "Cuentas huérfanas de excolaboradores que conservan acceso al ERP.",
+          "Ingeniería social dirigida al área de personal con currículums infectados."
+        ],
+        defenses: [
+          "Revocación automática de credenciales al concluir contratos.",
+          "Escaneo automatizado de documentos adjuntos en entornos aislados.",
+          "Clasificación de datos sensibles conforme a leyes de protección de datos."
+        ]
+      },
+      {
+        name: "Infraestructura, TI y Auditoría",
+        short: "Identidad digital, respaldos, APIs y cumplimiento.",
+        desc: "Sostiene la disponibilidad, integración y monitoreo del ecosistema ERP, conectándolo con correo institucional, bibliotecas y directorios activos.",
+        risks: [
+          "APIs mal configuradas que exponen módulos internos del ERP.",
+          "Falta de parches de seguridad en servidores o motores de base de datos.",
+          "Ausencia de alertas tempranas ante accesos anómalos."
+        ],
+        defenses: [
+          "Arquitectura Zero Trust y segmentación de red para servidores ERP.",
+          "Monitoreo centralizado con SIEM y pruebas periódicas de penetración.",
+          "Plan documentado de continuidad operativa y recuperación ante desastres."
+        ]
+      }
+    ];
+
+    const erpTabs = document.getElementById("erpTabs");
+    const erpDetail = document.getElementById("erpDetail");
+
+    function renderErp(index = 0) {
+      erpTabs.innerHTML = erpModules.map((m, i) => `
+        <button class="erp-tab ${i === index ? 'active' : ''}" onclick="renderErp(${i})">
+          <strong>${m.name}</strong>
+          <span>${m.short}</span>
+        </button>
+      `).join("");
+
+      const current = erpModules[index];
+      erpDetail.innerHTML = `
+        <h3>${current.name}</h3>
+        <p>${current.desc}</p>
+        <div class="erp-columns">
+          <div class="erp-box risk">
+            <h4>⚠ Vulnerabilidades Comunes</h4>
+            <ul>${current.risks.map(r => `<li>${r}</li>`).join("")}</ul>
+          </div>
+          <div class="erp-box defense">
+            <h4>🛡 Controles Recomendados</h4>
+            <ul>${current.defenses.map(d => `<li>${d}</li>`).join("")}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    window.renderErp = renderErp;
+    renderErp(0);
+
+    // Autoevaluación Interactiva
+    const quizData = [
+      {
+        question: "Recibes un correo que dice 'Tu beca será cancelada hoy, inicia sesión aquí' desde un dominio distinto al de tu universidad. ¿Qué amenaza es?",
+        options: [
+          "Ataque DDoS",
+          "Phishing de ingeniería social",
+          "Fallo de hardware en el ERP",
+          "Actualización legítima de TI"
+        ],
+        answer: 1,
+        explanation: "El phishing usa sentido de urgencia y dominios falsificados para robar credenciales universitarias."
+      },
+      {
+        question: "¿Cuál es el objetivo principal de un sistema ERP en una institución de educación superior?",
+        options: [
+          "Reemplazar el antivirus de las computadoras de los alumnos",
+          "Integrar y centralizar procesos académicos, financieros y administrativos",
+          "Aumentar la velocidad del Wi-Fi en los salones",
+          "Almacenar únicamente videos de clases grabadas"
+        ],
+        answer: 1,
+        explanation: "Un ERP unifica los procesos clave (inscripciones, finanzas, RH y escolar) en una plataforma centralizada."
+      },
+      {
+        question: "¿Qué medida reduce drásticamente el impacto de un ataque de Ransomware contra la base de datos del ERP?",
+        options: [
+          "Usar la misma contraseña en todos los servidores",
+          "Desactivar el firewall para agilizar las inscripciones",
+          "Mantener respaldos periódicos aislados (regla 3-2-1) y probar su restauración",
+          "Compartir los permisos de administrador entre todo el personal"
+        ],
+        answer: 2,
+        explanation: "Los respaldos offline e inmutables permiten recuperar la operación sin pagar rescates."
+      },
+      {
+        question: "¿Qué significa aplicar el Principio de Mínimo Privilegio (RBAC) en un ERP universitario?",
+        options: [
+          "Dar acceso total únicamente a los estudiantes de primer semestre",
+          "Otorgar a cada usuario solo los permisos estrictamente necesarios para su función",
+          "Eliminar todas las contraseñas para facilitar el acceso rápido",
+          "Permitir que cualquier docente modifique la nómina institucional"
+        ],
+        answer: 1,
+        explanation: "Limitar permisos según el rol reduce el daño potencial ante cuentas comprometidas o errores internos."
+      },
+      {
+        question: "¿Cómo se previene principalmente una vulnerabilidad de Inyección SQL en un portal escolar?",
+        options: [
+          "Cambiando el color del formulario de inicio de sesión",
+          "Usando consultas parametrizadas y validando estrictamente las entradas",
+          "Reiniciando el servidor cada semana",
+          "Enviando las contraseñas en texto plano"
+        ],
+        answer: 1,
+        explanation: "Las consultas parametrizadas separan el código SQL de los datos ingresados por el usuario, impidiendo la inyección."
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    const quizCounter = document.getElementById("quizCounter");
+    const quizScoreLabel = document.getElementById("quizScoreLabel");
+    const quizProgress = document.getElementById("quizProgress");
+    const quizQuestion = document.getElementById("quizQuestion");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const quizNextBtn = document.getElementById("quizNextBtn");
+
+    function loadQuestion() {
+      answered = false;
+      const q = quizData[currentQ];
+      quizCounter.textContent = `Pregunta ${currentQ + 1} de ${quizData.length}`;
+      quizScoreLabel.textContent = `Puntuación: ${score}`;
+      quizProgress.style.width = `${(currentQ / quizData.length) * 100}%`;
+      quizQuestion.textContent = q.question;
+      quizFeedback.style.display = "none";
+      quizNextBtn.style.display = "none";
+
+      quizOptions.innerHTML = q.options.map((opt, idx) => `
+        <button class="quiz-option" onclick="selectAnswer(${idx})">${opt}</button>
+      `).join("");
+    }
+
+    window.selectAnswer = function(idx) {
+      if (answered) return;
+      answered = true;
+      const q = quizData[currentQ];
+      const buttons = quizOptions.querySelectorAll(".quiz-option");
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.answer) btn.classList.add("correct");
+        else if (i === idx) btn.classList.add("wrong");
+      });
+
+      if (idx === q.answer) {
+        score++;
+        quizFeedback.innerHTML = `<strong>¡Correcto!</strong> ${q.explanation}`;
+      } else {
+        quizFeedback.innerHTML = `<strong>Respuesta incorrecta.</strong> ${q.explanation}`;
+      }
+
+      quizScoreLabel.textContent = `Puntuación: ${score}`;
+      quizFeedback.style.display = "block";
+      quizNextBtn.textContent = currentQ === quizData.length - 1 ? "Ver Resultado Final" : "Siguiente Pregunta →";
+      quizNextBtn.style.display = "inline-flex";
+    };
+
+    quizNextBtn.addEventListener("click", () => {
+      currentQ++;
+      if (currentQ < quizData.length) {
+        loadQuestion();
+      } else {
+        quizProgress.style.width = "100%";
+        let rank = "Aprendiz Digital";
+        if (score >= 4) rank = "Defensor Cibernético";
+        else if (score >= 3) rank = "Analista en Formación";
+
+        quizQuestion.textContent = `Resultado Final: ${score} de ${quizData.length} aciertos`;
+        quizOptions.innerHTML = `
+          <div class="erp-box defense">
+            <h4>Nivel alcanzado: ${rank}</h4>
+            <p style="color: var(--text-secondary);">
+              Dominar la relación entre amenazas informáticas y sistemas ERP te prepara para proteger datos críticos en cualquier entorno universitario o corporativo.
+            </p>
+          </div>
+        `;
+        quizFeedback.style.display = "none";
+        quizNextBtn.style.display = "none";
+
+        const restartBtn = document.createElement("button");
+        restartBtn.className = "btn btn-primary";
+        restartBtn.textContent = "Reintentar Autoevaluación";
+        restartBtn.style.marginTop = "1rem";
+        restartBtn.onclick = () => {
+          currentQ = 0;
+          score = 0;
+          loadQuestion();
+        };
+        quizOptions.appendChild(restartBtn);
+      }
+    });
+
+    loadQuestion();
+
+    // Checklist Interactivo
+    const checklistItems = [
+      "Uso contraseñas únicas y de al menos 12 caracteres en mi cuenta escolar.",
+      "Tengo activada la autenticación multifactor (MFA) en mi correo institucional.",
+      "Verifico el remitente y la URL antes de ingresar datos en enlaces académicos.",
+      "Mantengo actualizado mi sistema operativo, navegador y aplicaciones.",
+      "Cierro sesión completamente al utilizar computadoras de laboratorios.",
+      "Realizo respaldos periódicos de mis proyectos y documentos importantes."
+    ];
+
+    const checklistContainer = document.getElementById("checklistContainer");
+    const checkProgress = document.getElementById("checkProgress");
+    const checkStatus = document.getElementById("checkStatus");
+
+    checklistContainer.innerHTML = checklistItems.map((text, idx) => `
+      <label class="checklist-item">
+        <input type="checkbox" data-check="${idx}" />
+        <span>${text}</span>
+      </label>
+    `).join("");
+
+    checklistContainer.addEventListener("change", () => {
+      const boxes = checklistContainer.querySelectorAll("input[type='checkbox']");
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      const pct = Math.round((checked / boxes.length) * 100);
+      checkProgress.style.width = `${pct}%`;
+      checkStatus.textContent = `Nivel de protección: ${pct}% (${checked}/${boxes.length} hábitos activos)`;
+    });
+
+    // Glosario Acordeón
+    const glossary = [
+      {
+        term: "Tríada CIA (Confidencialidad, Integridad, Disponibilidad)",
+        def: "Modelo base de la seguridad de la información: garantiza que los datos solo sean vistos por autorizados, no sean alterados indebidamente y estén accesibles cuando se necesiten."
+      },
+      {
+        term: "Autenticación Multifactor (MFA)",
+        def: "Método de verificación que exige dos o más pruebas de identidad (por ejemplo, contraseña más un código temporal en el teléfono) antes de permitir el acceso al ERP o correo."
+      },
+      {
+        term: "Zero Trust (Confianza Cero)",
+        def: "Enfoque de seguridad que nunca confía por defecto en usuarios o dispositivos, incluso dentro de la red del campus; verifica continuamente cada solicitud de acceso."
+      },
+      {
+        term: "RBAC (Control de Acceso Basado en Roles)",
+        def: "Mecanismo que asigna permisos en el ERP según el puesto o perfil (estudiante, docente, finanzas, TI) en lugar de hacerlo de manera manual e ilimitada."
+      },
+      {
+        term: "SIEM (Gestión de Eventos e Información de Seguridad)",
+        def: "Plataforma que recopila y analiza registros (logs) en tiempo real para detectar intrusiones, accesos sospechosos o fallos en los servidores universitarios."
+      }
+    ];
+
+    const glossaryContainer = document.getElementById("glossaryContainer");
+    glossaryContainer.innerHTML = glossary.map((g, i) => `
+      <div class="accordion-item ${i === 0 ? 'open' : ''}">
+        <button class="accordion-btn" aria-expanded="${i === 0}">
+          ${g.term}
+          <span>+</span>
+        </button>
+        <div class="accordion-content">${g.def}</div>
+      </div>
+    `).join("");
+
+    glossaryContainer.querySelectorAll(".accordion-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen);
+      });
+    });
+  </script>
+</body>
+</html>
